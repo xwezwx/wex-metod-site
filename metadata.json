@@ -1,0 +1,6 @@
+{
+  "name": "Wex.Metod",
+  "description": "Бесплатная программа для Windows: готовит ролик локально так, чтобы TikTok Studio загрузил его без повторного сжатия. 1080p, 1440p, 4K, 60 и 120 FPS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

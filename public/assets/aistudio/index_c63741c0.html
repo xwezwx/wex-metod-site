@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wex.Metod — видео в TikTok без пережатия</title>
+  <meta name="description" content="Бесплатная программа для Windows: готовит ролик локально так, чтобы TikTok Studio загружал его без повторного сжатия. 1080p, 1440p, 4K, 60 и 120 FPS.">
+  <meta name="theme-color" content="#09090b">
+  <meta property="og:title" content="Wex.Metod — видео в TikTok без пережатия">
+  <meta property="og:description" content="Загружай ролики в TikTok в исходном качестве. Бесплатно и без лимитов.">
+  <meta property="og:image" content="img/og-preview.jpg">
+  <link rel="icon" href="img/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">К содержимому</a>
+
+  <!-- Strict 3-Zone Top Bar Contract -->
+  <header class="site-header" id="topbar">
+    <div class="site-header-inner">
+      <a class="brand-wordmark" href="#top">Wex.Metod</a>
+
+      <nav class="nav-links" aria-label="Навигация">
+        <a class="nav-link" href="#showcase">Обзор</a>
+        <a class="nav-link" href="#how">Процесс</a>
+        <a class="nav-link" href="#features">Возможности</a>
+        <a class="nav-link" href="#faq">Вопросы</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn-action btn-primary btn-action-sm" href="./Wex.Metod.exe" download="Wex.Metod.exe" data-download data-mobile-label="Ссылка">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Скачать</span>
+        </a>
+        <button type="button" class="topbar-burger" id="topbar-burger" aria-label="Открыть меню" aria-expanded="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="topbar-drawer" id="topbar-drawer" hidden>
+      <a href="#showcase">Обзор</a>
+      <a href="#how">Процесс</a>
+      <a href="#features">Возможности</a>
+      <a href="#faq">Вопросы</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero-wrapper">
+      <div class="hero-band-aura" id="top">
+        <canvas class="auralis-canvas" data-auralis="hero" aria-hidden="true"></canvas>
+        <div class="hero-fade-bottom" aria-hidden="true"></div>
+
+        <div class="hero-band">
+          <div class="site-container">
+            <div class="hero-copy">
+              <h1 class="hero-headline">Видео в TikTok. В том качестве, в котором ты его сделал.</h1>
+              <p class="hero-lead">
+                Wex.Metod подготавливает ролик локально на твоём компьютере так, чтобы TikTok Studio загрузил его без повторного сжатия. Бесплатно и без лимитов.
+              </p>
+
+              <div class="hero-cta-row">
+                <a class="btn-action btn-primary btn-action-lg" href="./Wex.Metod.exe" download="Wex.Metod.exe" data-download>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>Скачать для Windows</span>
+                </a>
+                <a class="btn-action btn-secondary btn-action-lg" href="#how">
+                  <span>Сравнить качество</span>
+                </a>
+              </div>
+
+              <div class="hero-meta" data-fine>
+                <span>Windows 10 и 11 (64-bit)</span>
+                <span aria-hidden="true">·</span>
+                <span>Версия 1.0.2</span>
+                <span aria-hidden="true">·</span>
+                <span>Один файл без установки</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primary Showcase Stage -->
+      <div class="site-container showcase-wrap" id="showcase">
+        <div class="showcase-head">
+          <div class="segmented-bar" role="tablist" aria-label="Окна программы">
+            <button type="button" role="tab" aria-selected="true" class="segmented-tab is-active" data-showcase-tab="window">Главное окно</button>
+            <button type="button" role="tab" aria-selected="false" class="segmented-tab" data-showcase-tab="queue">Очередь и железо</button>
+            <button type="button" role="tab" aria-selected="false" class="segmented-tab" data-showcase-tab="settings">Параметры качества</button>
+          </div>
+          <span class="showcase-hint">Интерфейс приложения Wex.Metod</span>
+        </div>
+
+        <div class="stage-frame">
+          <div class="showcase-panel is-active" data-showcase-panel="window">
+            <div class="app-canvas" role="img" aria-label="Окно Wex.Metod: настройки параметров слева и область загрузки видео справа">
+              <div class="app-stage">
+                <div class="win-bar">
+                  <div class="win-brand">
+                    <img src="img/logo.png" alt="" width="18" height="18" referrerpolicy="no-referrer">
+                    <span>Wex.Metod</span>
+                    <span class="win-ver">1.0.2</span>
+                  </div>
+                  <div class="win-ctrls" aria-hidden="true"><span></span><span></span><span></span></div>
+                </div>
+                <div class="win-body">
+                  <aside class="win-rail">
+                    <div class="win-group">
+                      <span class="win-lbl">Разрешение</span>
+                      <div class="win-seg">
+                        <div class="win-opt is-on">1080p</div>
+                        <div class="win-opt">1440p</div>
+                        <div class="win-opt">4K</div>
+                      </div>
+                    </div>
+                    <div class="win-group">
+                      <span class="win-lbl">Частота кадров</span>
+                      <div class="win-seg">
+                        <div class="win-opt is-on">Ориг</div>
+                        <div class="win-opt">60 FPS</div>
+                        <div class="win-opt">120 FPS</div>
+                      </div>
+                    </div>
+                    <div class="win-group">
+                      <div class="win-br-head">
+                        <span class="win-lbl">Битрейт</span>
+                        <span class="win-br-val">35 Мбит/с</span>
+                      </div>
+                      <div class="win-track"><div class="win-fill" style="width:11%"></div><div class="win-knob" style="left:calc(11% - 6px)"></div></div>
+                      <div class="win-scale"><span>15</span><span>50</span><span>100</span><span>200</span></div>
+                    </div>
+                    <div class="win-group">
+                      <span class="win-lbl">Кодирование</span>
+                      <div class="win-select"><span>Процессор (макс. качество)</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+                    </div>
+                    <div class="win-group" style="margin-top:auto">
+                      <span class="win-lbl">Папка вывода</span>
+                      <div class="win-select is-muted">Рядом с исходником</div>
+                    </div>
+                  </aside>
+                  <div class="win-drop">
+                    <div class="win-drop-icon">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    </div>
+                    <div class="win-drop-title">Перетащи видео сюда</div>
+                    <div class="win-drop-sub">или нажми, чтобы выбрать один или несколько файлов</div>
+                    <div class="win-drop-fmt">MP4 · MOV · MKV · WebM</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="showcase-panel" data-showcase-panel="queue" hidden>
+            <div class="app-canvas" role="img" aria-label="Выбор режима кодирования и список файлов в очереди Wex.Metod">
+              <div class="app-stage">
+                <div class="win-bar">
+                  <div class="win-brand">
+                    <img src="img/logo.png" alt="" width="18" height="18" referrerpolicy="no-referrer">
+                    <span>Wex.Metod</span>
+                    <span class="win-ver">1.0.2</span>
+                  </div>
+                  <div class="win-ctrls" aria-hidden="true"><span></span><span></span><span></span></div>
+                </div>
+                <div class="win-body">
+                  <aside class="win-rail" style="width:290px">
+                    <span class="win-lbl">Режим кодирования</span>
+                    <div class="win-enc is-active">
+                      <div class="win-enc-name">Процессор (CPU)</div>
+                      <div class="win-enc-note">Максимальная чёткость на выходе</div>
+                    </div>
+                    <div class="win-enc">
+                      <div class="win-enc-name">Видеокарта NVIDIA</div>
+                      <div class="win-enc-note">Быстрый рендер очереди</div>
+                    </div>
+                    <div class="win-enc">
+                      <div class="win-enc-name">Видеокарта AMD</div>
+                      <div class="win-enc-note">Быстрый рендер очереди</div>
+                    </div>
+                    <div class="win-enc">
+                      <div class="win-enc-name">Видеокарта Intel</div>
+                      <div class="win-enc-note">Быстрый рендер очереди</div>
+                    </div>
+                  </aside>
+                  <div class="win-col">
+                    <div class="win-q-card">
+                      <div>
+                        <div class="win-q-name">clip_ae_render_01.mp4</div>
+                        <div class="win-q-meta">1080p · 60 FPS · 35 Мбит/с · 62.4 МБ</div>
+                      </div>
+                      <span class="win-status-ok">Готово</span>
+                    </div>
+                    <div class="win-q-card is-col is-active">
+                      <div class="win-q-top">
+                        <span class="win-q-name">velocity_edit_4k.mov</span>
+                        <span class="win-q-pct">74%</span>
+                      </div>
+                      <div class="win-track"><div class="win-fill" style="width:74%"></div></div>
+                      <div class="win-q-meta">4K · 120 FPS · 80 Мбит/с · Видеокарта</div>
+                    </div>
+                    <div class="win-q-card">
+                      <div>
+                        <div class="win-q-name" style="color:var(--text-secondary)">night_drift_cut.mp4</div>
+                        <div class="win-q-meta" style="color:var(--text-dim)">1080p · Оригинал · 35 Мбит/с</div>
+                      </div>
+                      <span class="win-status-wait">В очереди</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="showcase-panel" data-showcase-panel="settings" hidden>
+            <div class="app-canvas" role="img" aria-label="Окно Wex.Metod с выбранными параметрами 1440p, 60 FPS и очередью обработки">
+              <div class="app-stage">
+                <div class="win-bar">
+                  <div class="win-brand">
+                    <img src="img/logo.png" alt="" width="18" height="18" referrerpolicy="no-referrer">
+                    <span>Wex.Metod</span>
+                    <span class="win-ver">1.0.2</span>
+                  </div>
+                  <div class="win-ctrls" aria-hidden="true"><span></span><span></span><span></span></div>
+                </div>
+                <div class="win-body">
+                  <aside class="win-rail">
+                    <div class="win-group">
+                      <span class="win-lbl">Разрешение</span>
+                      <div class="win-seg">
+                        <div class="win-opt">1080p</div>
+                        <div class="win-opt is-on">1440p</div>
+                        <div class="win-opt">4K</div>
+                      </div>
+                      <div class="win-warn">Исходник 1080p — 4K увеличит вес файла без прироста чёткости</div>
+                    </div>
+                    <div class="win-group">
+                      <span class="win-lbl">Частота кадров</span>
+                      <div class="win-seg">
+                        <div class="win-opt">Ориг</div>
+                        <div class="win-opt is-on">60 FPS</div>
+                        <div class="win-opt">120 FPS</div>
+                      </div>
+                    </div>
+                    <div class="win-group">
+                      <div class="win-br-head">
+                        <span class="win-lbl">Битрейт</span>
+                        <span class="win-br-val">65 Мбит/с</span>
+                      </div>
+                      <div class="win-track"><div class="win-fill" style="width:27%"></div><div class="win-knob" style="left:calc(27% - 6px)"></div></div>
+                      <div class="win-scale"><span>15</span><span>50</span><span>100</span><span>200</span></div>
+                    </div>
+                  </aside>
+                  <div class="win-col">
+                    <div class="win-q-card" style="gap:16px">
+                      <div style="flex:1;min-width:0">
+                        <div class="win-q-name">Готово к обработке: 1 файл</div>
+                        <div class="win-q-sub">Настрой параметры слева и запусти подготовку</div>
+                        <div class="win-track" style="margin-top:12px"><div class="win-fill" style="width:100%"></div></div>
+                      </div>
+                      <div class="win-run-btn">Запустить</div>
+                    </div>
+                    <div class="win-q-card">
+                      <div>
+                        <div class="win-q-name">scarlet_edit_final.mp4</div>
+                        <div class="win-q-meta">1440p · 60 FPS · 65 Мбит/с · 84.2 МБ</div>
+                      </div>
+                      <span class="win-status-ok">Готово</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="spec-strip" aria-label="Ключевые характеристики">
+          <div class="spec-cell">
+            <div class="spec-label">Разрешение</div>
+            <div class="spec-val">1080p / 1440p / 4K</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-label">Частота кадров</div>
+            <div class="spec-val">60 и 120 FPS</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-label">Битрейт</div>
+            <div class="spec-val">15–200 Мбит/с</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-label">Обработка</div>
+            <div class="spec-val">Локально на ПК</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: 2-Column Editorial Workflow + Live Compare -->
+    <section class="section-block" id="how" aria-labelledby="how-title">
+      <div class="site-container">
+        <div class="how-layout">
+          <div class="how-copy">
+            <h2 id="how-title" class="section-heading">От исходника до чистой ленты</h2>
+            <p class="section-sub">Без сложных монтажных пресетов и потери плавности в динамичных сценах.</p>
+
+            <ol class="workflow-list">
+              <li class="workflow-row">
+                <span class="workflow-index" aria-hidden="true">01</span>
+                <div>
+                  <h3>Добавь исходники в окно</h3>
+                  <p>Поддерживаются MP4, MOV, MKV и WebM — можно закинуть один ролик или целую очередь.</p>
+                </div>
+              </li>
+              <li class="workflow-row">
+                <span class="workflow-index" aria-hidden="true">02</span>
+                <div>
+                  <h3>Выбери параметры под сцену</h3>
+                  <p>Оставь настройки по умолчанию или задай разрешение, 60/120 FPS, битрейт и режим кодирования.</p>
+                </div>
+              </li>
+              <li class="workflow-row">
+                <span class="workflow-index" aria-hidden="true">03</span>
+                <div>
+                  <h3>Загрузи через TikTok Studio</h3>
+                  <p>Готовый файл сохраняется рядом с оригиналом. Залей его с компьютера, чтобы площадка не срезала чёткость.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="how-proof">
+            <div class="stage-frame compare-frame">
+              <div class="compare" data-compare role="slider" tabindex="0" aria-label="Сравнение качества до и после Wex.Metod" aria-valuemin="12" aria-valuemax="88" aria-valuenow="52">
+                <img src="img/edit-preview.jpg" alt="После Wex.Metod — исходная чёткость" referrerpolicy="no-referrer">
+                <div class="before"><img src="img/edit-preview.jpg" alt="Обычная загрузка в TikTok — потеря деталей" referrerpolicy="no-referrer"></div>
+                <span class="tag l">Обычная загрузка</span>
+                <span class="tag r">После Wex.Metod</span>
+                <div class="bar"><div class="knob"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 3 12 9 6"/><polyline points="15 6 21 12 15 18"/></svg></div></div>
+              </div>
+              <div class="compare-caption">
+                <span>Потяни ползунок, чтобы сравнить сжатие TikTok и результат Wex.Metod</span>
+                <span class="mono">← / →</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Asymmetric Bento Capabilities -->
+    <section class="section-block" id="features" aria-labelledby="features-title">
+      <div class="site-container">
+        <h2 id="features-title" class="section-heading" style="max-width:600px">Сделано под реальный рабочий процесс</h2>
+
+        <div class="bento-grid">
+          <article class="bento-card span-7">
+            <div>
+              <div class="bento-kicker">Приватность и контроль</div>
+              <h3>Файлы не покидают твой компьютер</h3>
+              <p>Видео обрабатывается полностью локально. Никакой облачной очереди, отправки исходников на сервер, водяных знаков или лимитов на количество рендеров.</p>
+            </div>
+            <div class="bento-foot">
+              <span>Без аккаунта</span>
+              <span aria-hidden="true">·</span>
+              <span>Сохранение рядом с исходником</span>
+              <span aria-hidden="true">·</span>
+              <span>Пакетная очередь</span>
+            </div>
+          </article>
+
+          <article class="bento-card span-5">
+            <div>
+              <div class="bento-kicker">Ресурсы ПК</div>
+              <h3>Процессор или видеокарта</h3>
+              <p>Процессор выжимает максимум чёткости в тёмных сценах, а видеокарты NVIDIA, AMD и Intel ускоряют поток, когда нужно обработать пачку эдитов.</p>
+            </div>
+            <div class="bento-foot">Автоопределение доступного железа</div>
+          </article>
+
+          <article class="bento-card span-5">
+            <div>
+              <div class="bento-kicker">Портативность</div>
+              <h3>Один файл без установки</h3>
+              <p>Всё необходимое собрано внутри Wex.Metod.exe. Не нужно отдельно искать дополнительные пакеты или ковыряться в командной строке.</p>
+            </div>
+            <div class="bento-foot">Подсказки при невыгодном апскейле в 4K</div>
+          </article>
+
+          <article class="bento-card span-7">
+            <div>
+              <div class="bento-kicker">Сообщество и обновления</div>
+              <h3>Свежие сборки и поддержка в Telegram</h3>
+              <p>Когда TikTok меняет требования к загрузке, обновления и проверенные пресеты сразу выходят в канале. Там же можно задать вопрос и скинуть баг-репорт.</p>
+            </div>
+            <div class="bento-foot bento-foot-split">
+              <span>t.me/wex_metod</span>
+              <a class="bento-link" href="https://t.me/wex_metod" target="_blank" rel="noopener noreferrer">
+                <span>Открыть Telegram</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Editorial FAQ -->
+    <section class="section-block" id="faq" aria-labelledby="faq-title">
+      <div class="site-container">
+        <div class="faq-wrap">
+          <h2 id="faq-title" class="section-heading" style="margin-bottom:24px">Частые вопросы</h2>
+
+          <div class="faq-list">
+            <details open>
+              <summary><span class="faq-question">Это бесплатно и без ограничений?</span><span class="faq-chevron" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></summary>
+              <p>Да. Нет подписок, водяных знаков, дневных лимитов и скрытых платных функций.</p>
+            </details>
+            <details>
+              <summary><span class="faq-question">Отправляются ли мои видео куда-нибудь в интернет?</span><span class="faq-chevron" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></summary>
+              <p>Нет. Вся обработка проходит локально на твоём компьютере — исходники и готовые ролики никуда не загружаются.</p>
+            </details>
+            <details>
+              <summary><span class="faq-question">Что выбрать: процессор или видеокарту?</span><span class="faq-chevron" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></summary>
+              <p>Процессор даёт максимальную чёткость при том же размере файла — это лучший вариант для финального ролика. Видеокарты NVIDIA, AMD и Intel работают быстрее на больших очередях.</p>
+            </details>
+            <details>
+              <summary><span class="faq-question">Почему важно загружать с компьютера, а не с телефона?</span><span class="faq-chevron" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></summary>
+              <p>Мобильное приложение TikTok пережимает видео ещё до отправки на сервер. Через TikTok Studio в браузере на ПК подготовленный файл проходит без повторного сжатия.</p>
+            </details>
+            <details>
+              <summary><span class="faq-question">Windows Defender показывает предупреждение при запуске. Это нормально?</span><span class="faq-chevron" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></summary>
+              <p>Да, так система реагирует на независимые программы без платного сертификата издателя. Нажми «Подробнее», а затем «Выполнить в любом случае».</p>
+            </details>
+            <details>
+              <summary><span class="faq-question">Где брать обновления и куда писать при ошибках?</span><span class="faq-chevron" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></summary>
+              <p>Все свежие версии, заметки по настройке под TikTok и помощь доступны в нашем Telegram. <a href="https://t.me/wex_metod" target="_blank" rel="noopener noreferrer">Открыть Telegram</a></p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Quiet Conversion Panel -->
+    <section class="section-block final-wrap" id="download" aria-labelledby="final-title">
+      <div class="site-container">
+        <div class="bento-card final-panel">
+          <div>
+            <h2 id="final-title" class="section-heading">Проверь на своём следующем эдите</h2>
+            <p class="final-sub">Скачай Wex.Metod 1.0.2 для Windows и сравни готовую публикацию в TikTok Studio.</p>
+          </div>
+          <div class="final-actions">
+            <a class="btn-action btn-primary btn-action-lg" href="./Wex.Metod.exe" download="Wex.Metod.exe" data-download>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Скачать для Windows</span>
+            </a>
+            <a class="btn-action btn-secondary btn-action-lg" href="https://t.me/wex_metod" target="_blank" rel="noopener noreferrer">
+              <span>Telegram-канал</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-name">Wex.Metod</span>
+        <span aria-hidden="true">·</span>
+        <span>1.0.2</span>
+      </div>
+      <nav class="footer-links" aria-label="Ссылки">
+        <a href="https://t.me/wex_metod" target="_blank" rel="noopener noreferrer">Telegram-канал</a>
+        <a href="https://t.me/wex_metod" target="_blank" rel="noopener noreferrer">Поддержка</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="dl-modal" id="dl-modal" role="dialog" aria-modal="true" aria-labelledby="dl-modal-title">
+    <div class="dl-box">
+      <div class="dl-head">
+        <div>
+          <div class="dl-title" id="dl-modal-title">Wex.Metod 1.0.2</div>
+          <div class="dl-sub">Windows 10 и 11 · 64 бит</div>
+        </div>
+        <button class="dl-close" type="button" data-close-modal aria-label="Закрыть">✕</button>
+      </div>
+      <p class="dl-copy">Актуальный файл Wex.Metod.exe и инструкции по загрузке публикуются в нашем Telegram-канале.</p>
+      <a class="btn-action btn-primary btn-action-lg" href="https://t.me/wex_metod" target="_blank" rel="noopener noreferrer" style="width:100%">Скачать через Telegram</a>
+    </div>
+  </div>
+</body>
+</html>
