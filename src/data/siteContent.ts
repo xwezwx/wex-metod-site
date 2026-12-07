@@ -2,7 +2,7 @@ import type { EncoderId } from '../utils/showcaseLogic';
 
 export const SITE_CONFIG = {
   version: '1.0.4',
-  downloadUrl: './Wex.Metod.exe',
+  downloadUrl: 'https://github.com/xwezwx/wex-metod-site/releases/download/v1.0.4/Wex.Metod.exe',
   telegramUrl: 'https://t.me/WexXStudio',
   telegramHandle: 't.me/WexXStudio',
   logoSrc: '/assets/aistudio/logo_a57b667f.png',
